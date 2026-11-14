@@ -978,6 +978,39 @@ a.btn{text-decoration:none}
 .ovnote svg{width:15px;height:15px;flex:none;margin-top:1px}
 .notes select{font:inherit;font-size:12.5px;padding:6px 8px;border-radius:8px;border:0;background:var(--chip);color:var(--ink);width:100%}
 .notes h2{margin:8px 0 -4px;font-size:13px;color:var(--ink);font-weight:600}
+.srow{display:grid;grid-template-columns:30px 1fr auto;gap:5px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow .sav{display:grid;border-radius:50%}.srow .sav .av{width:30px;height:30px;font-size:11px}
+.srow .sn{min-width:0;text-align:left}
+.srow .sn b{display:block;font-size:14px;font-weight:500;line-height:1.3}
+.srow .sn small{display:block;font-size:12px;color:var(--ink-3);margin-top:1px}
+.pstwrap{position:relative}
+.pst.on{height:28px;padding:0 6px 0 8px;border-radius:8px;background:var(--chip);color:var(--ink)}
+.pst.on .chv{width:13px;height:13px;color:var(--ink-3)}
+.pstwrap .stmenu{top:32px}
+.mslast{grid-column:2 / 4;font-size:12.5px;color:var(--ink-2);display:flex;gap:6px;align-items:flex-start;line-height:1.4}
+.mslast svg{width:13px;height:13px;flex:none;color:var(--ink-3);margin-top:2px}
+.mslast i{font-style:normal;color:var(--ink-3)}
+.msform{grid-column:1 / 4;display:flex;flex-direction:column;gap:8px;padding:6px 0 2px}
+.secbody>.msform{padding-top:10px}
+.msform .row2,.subform .row2{display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.msst{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
+.msst>span{margin-right:2px}
+.subform{display:flex;flex-direction:column;gap:8px;padding:12px 0 4px}
+.subsel{height:40px;border:0;border-radius:10px;background:var(--chip);padding:0 10px;font:inherit;font-size:14px;color:var(--ink);outline:none}
+.subsel:focus{box-shadow:inset 0 0 0 1.5px var(--blue)}
+input.ntdesc{height:40px;padding:0 12px}
+.mlist{display:flex;flex-direction:column}
+.mrow{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.4}
+.mrow .hic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--ink-2)}
+.mrow .hic svg{width:12px;height:12px}
+.mrow small{display:block;color:var(--ink-3);font-size:12px;margin-top:2px}
+.ntsubs{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.ntsub{display:flex;align-items:center;gap:8px}
+.ntsub .av{width:26px;height:26px;font-size:10px;flex:none}
+.ntsub input{flex:1;min-width:0;height:36px;border:0;border-radius:10px;background:var(--chip);padding:0 12px;font:inherit;font-size:13.5px;color:var(--ink);outline:none}
+.ntsub input:focus{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.sortmenu .cnt{margin-left:auto;color:var(--ink-3);font-size:12px;font-weight:500}
+.sortmenu .cnt+.tick{margin-left:8px}
 </style>
 
 <div class="stage">
@@ -986,6 +1019,14 @@ a.btn{text-decoration:none}
     <p>v2 opened up to the whole college: a sign-in page, roles, portfolios, tasks you assign to others with a part for each person, and notifications between people. Sample data. Changes you make stay while the page is open, so you can act as one person, sign out and see it from another.</p>
     <div class="tl">Jump to a user (skips the sign-in page)</div>
     <select id="jump" aria-label="Jump to a user"></select>
+    <h2>New in this update</h2>
+    <ul>
+      <li>Sub-tasks: the owner splits a task into sub-tasks, each with a short description and one person. A person can have more than one. Each sub-task has its own status.</li>
+      <li>Milestones: the person on a sub-task adds short, timestamped updates and can set its status at the same time. The owner adds milestones to the task itself, and to personal tasks. Every milestone shows under Milestones in the task, and the owner is notified.</li>
+      <li>The Group by menu has Assigned to me and Assigned by me shortcuts. They work like the chips above the list.</li>
+      <li>Priority shows as coloured flags everywhere except the calendar grid. Task actions stay at the bottom of a task, and buttons are flat.</li>
+      <li>Try this: sign in as Mr. S. Walter Vetrivel, open “NAAC criterion 3 data” and add a milestone to your sub-task. Then sign in as Mr. T. Karthikeyan and look at the bell.</li>
+    </ul>
     <h2>New in v3</h2>
     <ul>
       <li>Sign in: pick a user and type <b>password</b>. More → Log out returns to the sign-in page.</li>
@@ -1007,30 +1048,10 @@ a.btn{text-decoration:none}
       <li>The round bot button opens a sample AI chat. It only sees what you can see.</li>
       <li>Settings, Trash and Log out are under More.</li>
     </ul>
-    <div class="tl">Priority in task lists</div>
-    <div class="theme" id="primode">
-      <button type="button" data-m="dots" aria-pressed="true">Coloured dots</button>
-      <button type="button" data-m="tag" aria-pressed="false">Urgent tag only</button>
-    </div>
-    <div class="tl">Priority indicator</div>
-    <div class="theme" id="indmode">
-      <button type="button" data-i="dot" aria-pressed="true">Coloured dots</button>
-      <button type="button" data-i="flag" aria-pressed="false">Coloured flags</button>
-    </div>
     <div class="tl">People in the demo</div>
     <div class="theme" id="pplmode">
       <button type="button" data-pp="mine" aria-pressed="true">Sample users</button>
       <button type="button" data-pp="big" aria-pressed="false">+27 faculty</button>
-    </div>
-    <div class="tl">Task actions (Delete, Mark done)</div>
-    <div class="theme" id="actmode">
-      <button type="button" data-a="sticky" aria-pressed="true">Sticky at bottom</button>
-      <button type="button" data-a="inline" aria-pressed="false">End of details</button>
-    </div>
-    <div class="tl">Primary buttons</div>
-    <div class="theme" id="ctamode">
-      <button type="button" data-c="gloss" aria-pressed="false">Glossy 3D</button>
-      <button type="button" data-c="flat" aria-pressed="true">Flat</button>
     </div>
     <div class="tl">Connection</div>
     <div class="theme" id="netmode">
@@ -1064,7 +1085,7 @@ a.btn{text-decoration:none}
 const I = {
   danger:'<path d="M12 3.5L2.8 19.5h18.4z" fill="var(--red)" stroke="var(--red)" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.5v4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.1" fill="#fff"/>',
   warn:'<circle cx="12" cy="12" r="9.5" fill="var(--amber)"/><path d="M12 7.5v5.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.3" r="1.1" fill="#fff"/>',
-  chev:'<path d="M6 9l6 6 6-6"/>', close:'<path d="M6 6l12 12M18 6L6 18"/>', back:'<path d="M15 5l-7 7 7 7"/>',
+  flag:'<path d="M6 21V4"/><path d="M6 4.5h11l-2.5 4 2.5 4H6"/>', chev:'<path d="M6 9l6 6 6-6"/>', close:'<path d="M6 6l12 12M18 6L6 18"/>', back:'<path d="M15 5l-7 7 7 7"/>',
   check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', plus:'<path d="M12 5v14M5 12h14"/>', branch:'<path d="M6 4v8a4 4 0 004 4h8"/><path d="M15 13l3 3-3 3"/>',
   home:'<path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v10h12V10"/>',
   people:'<circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.8-3.2 3.1-5 6-5s5.2 1.8 6 5"/><path d="M16 5.2a3.3 3.3 0 010 6.6M18 14.8c1.6.8 2.6 2.4 3 4.7"/>',
@@ -1183,18 +1204,20 @@ const STATUS = {todo:'Not started', progress:'In progress', returned:'Sent back'
 const PSTATUS = {todo:'Not started', progress:'In progress', done:'Done', returned:'Sent back'};
 const CATS = ['Academics','Administrative','Research','Clubs & Forums','Projects','Training','Contests & Hackathons'];
 /* tasks: by = who created it (the owner); parts = one per assignee, each with its own status. No parts = a personal task. c = day it was created */
-const PT = s => s ? s.split(',').map(x => { const [u, st] = x.split(':'); return {u, s:st || 'todo'}; }) : [];
-const mk = n => { n.parts ??= []; n.cats ??= []; n.notes ??= ''; n.s ??= 'todo'; if (!Object.getOwnPropertyDescriptor(n, 'who')) Object.defineProperty(n, 'who', {get(){ return this.parts.map(p => p.u); }, configurable:true}); return n; };
+/* parts are sub-tasks: "u:status|description", comma separated. A person can hold several */
+let spseq = 1, mseq = 1;
+const PT = s => s ? s.split(',').map(x => { const [a, d] = x.split('|'), [u, st] = a.split(':'); return {u, s:st || 'todo', d:d || ''}; }) : [];
+const mk = n => { n.parts ??= []; n.cats ??= []; n.notes ??= ''; n.s ??= 'todo'; n.ms ??= []; n.parts.forEach(p => { p.id ??= 'sp' + spseq++; p.d ??= ''; p.ms ??= []; }); if (!Object.getOwnPropertyDescriptor(n, 'who')) Object.defineProperty(n, 'who', {get(){ return [...new Set(this.parts.map(p => p.u))]; }, configurable:true}); return n; };
 let N = [
   /* the HOD's tasks */
-  {id:'t1', by:'hod', c:-6, t:'Submit FDP proposal to the principal', p:'urgent', s:'progress', parts:PT('ek:progress'), due:-2, cats:['Training','Administrative'], notes:'Five-day FDP on generative AI for teaching, planned for the second week of December. The principal asked for a revised budget before approving.'},
+  {id:'t1', by:'hod', c:-6, t:'Submit FDP proposal to the principal', p:'urgent', s:'progress', parts:PT('ek:progress|Revise the budget with accounts'), due:-2, cats:['Training','Administrative'], notes:'Five-day FDP on generative AI for teaching, planned for the second week of December. The principal asked for a revised budget before approving.'},
   {id:'f1', parent:'t1', by:'hod', c:-5, t:'Get budget sign-off from accounts', p:'moderate', s:'done', parts:PT('ek:done'), due:-3},
   {id:'f2', parent:'t1', by:'hod', c:-3, t:'Revise the schedule after the budget cut', p:'urgent', parts:PT('ek:progress'), due:0},
   {id:'f3', parent:'f2', by:'hod', c:-2, t:'Confirm the resource person from IIT Madras', p:'moderate', parts:PT('gb'), due:1},
-  {id:'t2', by:'hod', c:-8, t:'Lab safety audit report', p:'moderate', parts:PT('vj:progress'), due:-1, cats:['Administrative'], notes:'Annual audit for the three CSE labs. Waiting on the extinguisher refill quote before the report can be signed.'},
+  {id:'t2', by:'hod', c:-8, t:'Lab safety audit report', p:'moderate', parts:PT('vj:progress|Inspect the three labs,vj|Write up the audit report'), due:-1, cats:['Administrative'], notes:'Annual audit for the three CSE labs. Waiting on the extinguisher refill quote before the report can be signed.'},
   {id:'f4', parent:'t2', by:'vj', c:-2, t:'Get a quote for fire extinguisher refills', p:'low', due:0},
   {id:'t3', by:'hod', c:-4, t:'Hackathon judges list', p:'moderate', parts:PT('gb'), due:0, cats:['Contests & Hackathons'], notes:'Four external judges for the department hackathon on 28 November.'},
-  {id:'t4', by:'hod', c:-7, t:'NAAC criterion 3 data', p:'urgent', parts:PT('wv:progress,vj:done'), due:0, cats:['Research','Administrative'], notes:'Data for 3.2 (research funding) and 3.4 (publications) for the self-study report.'},
+  {id:'t4', by:'hod', c:-7, t:'NAAC criterion 3 data', p:'urgent', parts:PT('wv:progress|Data for 3.2 research funding,vj:done|Publication list for 3.4'), due:0, cats:['Research','Administrative'], notes:'Data for 3.2 (research funding) and 3.4 (publications) for the self-study report.'},
   {id:'f5', parent:'t4', by:'hod', c:-6, t:'Collect the publication list for 3.4', p:'urgent', s:'done', parts:PT('vj:done'), due:-1},
   {id:'f6', parent:'t4', by:'hod', c:-3, t:'Format tables to the NAAC template', p:'moderate', parts:PT('wv'), due:1},
   {id:'t5', by:'hod', c:-3, t:'Prepare slides for the Board of Studies meeting', p:'moderate', s:'progress', due:0, cats:['Academics'], notes:'Curriculum changes for the 2027 regulation: two new electives and the revised lab hours.'},
@@ -1203,23 +1226,23 @@ let N = [
   {id:'t7', by:'hod', c:-1, t:'Journal club schedule for December', p:'low', parts:PT('vj'), due:5, cats:['Research'], port:'Research Coordinator (CSE)'},
   {id:'t9', by:'hod', c:-2, t:'Approve the project review panel', p:'moderate', due:3, cats:['Projects'], notes:'Three panels for the final-year zeroth review.'},
   {id:'t12', by:'hod', c:-5, t:'Final-year project zeroth review', p:'moderate', parts:PT('gb:progress'), due:6, cats:['Projects']},
-  {id:'t13', by:'hod', c:-3, t:'Coding club inauguration guest', p:'low', parts:PT('cs:progress,wv'), due:4, cats:['Clubs & Forums','Training']},
+  {id:'t13', by:'hod', c:-3, t:'Coding club inauguration guest', p:'low', parts:PT('cs:progress|Shortlist three guests,wv|Book the venue and AV'), due:4, cats:['Clubs & Forums','Training']},
   {id:'t18', by:'hod', c:-2, t:'Mock interview panel for final-year students', p:'moderate', parts:PT('nk:progress'), due:2, cats:['Training'], port:'Placement Coordinator (CSE)'},
   {id:'t11', by:'hod', c:-4, t:'Send attendance shortage list to parents', p:'urgent', s:'done', parts:PT('cs:done'), due:-1, cats:['Administrative'], port:'Class Advisor (II CSE B)'},
   {id:'t14', by:'hod', c:-1, t:'Sign pending leave applications', p:'moderate', due:0, cats:['Administrative'], notes:'Six applications from faculty for the week after the internal exams.', sens:true},
   {id:'t15', by:'hod', c:-2, t:'Reply to the IQAC email on audit dates', p:'low', s:'progress', due:0, cats:['Administrative']},
   {id:'t16', by:'hod', c:-1, t:'Approve lab consumables purchase', p:'moderate', due:0, cats:['Administrative'], notes:'The vendor’s quote is attached to the email from the lab in-charge.'},
-  {id:'t17', by:'hod', c:-2, t:'Review the guest lecture poster', p:'low', parts:PT('cs:done,ek:done'), due:0, notes:'Poster for the guest lecture on cloud security next Wednesday. Siva drafts, Kiruthika checks the speaker details.'},
+  {id:'t17', by:'hod', c:-2, t:'Review the guest lecture poster', p:'low', parts:PT('cs:done|Draft the poster,ek:done|Check the speaker details'), due:0, notes:'Poster for the guest lecture on cloud security next Wednesday. Siva drafts, Kiruthika checks the speaker details.'},
   {id:'t8', by:'hod', c:-6, t:'Minutes of the clubs coordinators meeting', p:'low', s:'done', parts:PT('cs:done'), due:-4, cats:['Clubs & Forums']},
   /* from the Principal */
   {id:'a1', by:'pr', c:-5, t:'NBA SAR progress update for CSE', p:'urgent', parts:PT('hod:progress'), due:3, cats:['Administrative'], notes:'Status of criteria 1 to 7 for the Self Assessment Report, with the gaps and who is closing them.'},
   {id:'a1f', parent:'a1', by:'hod', c:-3, t:'Draft criteria 1 to 3 for the SAR', p:'urgent', parts:PT('vj:progress'), due:2, port:'NBA Coordinator (CSE)'},
   {id:'a2', by:'pr', c:-1, t:'Freshers’ induction programme schedule', p:'moderate', parts:PT('sa'), due:6, cats:['Academics']},
-  {id:'a3', by:'pr', c:-4, t:'Annual day chief guest shortlist', p:'moderate', parts:PT('sa:done,pt:done'), due:1, cats:['Administrative'], notes:'Three names each, with a line on why.'},
+  {id:'a3', by:'pr', c:-4, t:'Annual day chief guest shortlist', p:'moderate', parts:PT('sa:done|Three names from industry,pt:done|Three names from our alumni'), due:1, cats:['Administrative'], notes:'Three names each, with a line on why.'},
   {id:'a4', by:'pr', c:-1, t:'Review the IQAC meeting minutes', p:'low', due:0, cats:['Administrative']},
   {id:'a5', by:'pr', c:-2, t:'MoU draft with the partner university in Malaysia', p:'moderate', parts:PT('wv'), due:7, cats:['Administrative'], port:'International Connect', notes:'Student exchange and joint workshops. Share a first draft for review.'},
   /* from the Executive Chairman */
-  {id:'e1', by:'ec', c:-3, t:'Inputs for the 2027–2030 strategic plan', p:'moderate', parts:PT('pr:progress,rd,sa,pt:progress'), due:8, cats:['Administrative'], notes:'One page from each office: goals, targets and the budget needed.'},
+  {id:'e1', by:'ec', c:-3, t:'Inputs for the 2027–2030 strategic plan', p:'moderate', parts:PT('pr:progress|Academic goals and targets,rd|Research and consultancy targets,sa|Student affairs plan,pt:progress|Placement and training targets'), due:8, cats:['Administrative'], notes:'One page from each office: goals, targets and the budget needed.'},
   {id:'e2', by:'ec', c:-6, t:'Campus placement report for the board meeting', p:'urgent', parts:PT('pt:progress'), due:-1, cats:['Training']},
   {id:'e2f', parent:'e2', by:'pt', c:-4, t:'Department-wise offer count for CSE', p:'urgent', parts:PT('nk:progress'), due:0},
   {id:'e3', by:'ec', c:-1, t:'Call with the accreditation consultant', p:'moderate', due:1},
@@ -1229,7 +1252,7 @@ let N = [
   {id:'r2', by:'rd', c:-1, t:'Draft a consultancy proposal template', p:'low', s:'progress', due:2, cats:['Research']},
   {id:'r3', by:'rd', c:-3, t:'List of funded project proposals from CSE', p:'moderate', parts:PT('hod'), due:5, cats:['Research']},
   {id:'s1', by:'sa', c:-3, t:'Club activity calendar for December', p:'low', parts:PT('cs:progress'), due:3, cats:['Clubs & Forums']},
-  {id:'p1', by:'pt', c:-5, t:'AWS Cloud Practitioner training batch', p:'moderate', parts:[{u:'wv', s:'returned', note:'Please add the batch timings and the lab slots.'}], due:5, cats:['Training'], port:'AWS Academy In-Charge', notes:'A batch of 60 students from CSE and IT, starting in December.'},
+  {id:'p1', by:'pt', c:-5, t:'AWS Cloud Practitioner training batch', p:'moderate', parts:[{u:'wv', s:'returned', d:'Batch plan and schedule', note:'Please add the batch timings and the lab slots.'}], due:5, cats:['Training'], port:'AWS Academy In-Charge', notes:'A batch of 60 students from CSE and IT, starting in December.'},
   /* personal tasks */
   {id:'w1', by:'wv', c:-1, t:'Renew AWS Academy educator access', p:'moderate', due:2, port:'AWS Academy In-Charge'},
   {id:'w2', by:'wv', c:-2, t:'Prepare the Cloud Computing lab manual', p:'low', s:'progress', due:6, cats:['Academics']},
@@ -1237,18 +1260,30 @@ let N = [
   {id:'c1', by:'cs', c:-1, t:'Parent-teacher meeting list for II CSE B', p:'moderate', due:3, cats:['Academics'], port:'Class Advisor (II CSE B)'},
   {id:'v1', by:'vj', c:-3, t:'Camera-ready copy of the conference paper', p:'urgent', s:'progress', due:1, cats:['Research']}
 ].map(mk);
+/* seed milestones: [task, sub-task index (null = the task itself), [[day, time, text, by]]] */
+[['t4', 0, [[-2,'11:20','Collected the funding letters for 2023–24 and 2024–25','wv'],[0,'10:05','Two sanction orders still missing. Asked accounts for copies','wv']]],
+ ['t4', 1, [[-2,'15:40','Publication list compiled: 42 journal and 18 conference papers','vj']]],
+ ['t17', 0, [[-1,'15:10','First draft shared on the department group','cs']]],
+ ['t17', 1, [[-1,'17:40','Speaker name and designation checked with the organisers','ek']]],
+ ['t13', 0, [[-1,'11:45','Two guests confirmed. Waiting to hear from the third','cs']]],
+ ['t2', 0, [[-1,'14:00','Labs 1 and 2 inspected. Lab 3 on Monday','vj']]],
+ ['p1', 0, [[-3,'12:00','Draft schedule ready: three sessions a week','wv']]],
+ ['e1', 0, [[-1,'16:20','Academic goals drafted. Targets next','pr']]],
+ ['t1', null, [[-4,'16:30','The principal asked for a revised budget before approving','hod']]],
+ ['w2', null, [[-1,'18:05','Experiments 1 to 4 written','wv']]]
+].forEach(([id, i, l]) => { const n = N.find(x => x.id === id); (i == null ? n.ms : n.parts[i].ms).push(...l.map(([d, t, x, by]) => ({id:'m' + mseq++, d, t, x, by}))); });
 let seq = 1;
 
 const blankF = () => ({cat:[], person:[], pri:[], st:[]});
 
-const S = {me:null, login:{u:'', err:{}}, read:{}, seenBy:{}, inited:new Set(), scope:'all', sendBack:null, open:{overdue:false, today:false, review:false, back:false}, stack:[], composer:null, draft:null, q:'', sort:'due', f:blankF(), panel:null, anchor:null, pickMode:'dropdown', fdrop:null, showDone:false, stMenu:false, alertsOpen:true, more:false, confirm:null, trash:false, selMode:false, sel:new Set(), tip:null, sec:{fu:true, rem:true, as:true, hist:false}, back:[], settings:false, groq:null, offline:false, chat:null, chatOpen:false, nudge:null, groqDraft:'', groqShow:false, groqErr:'', groqEdit:false, busy:false, people:false, pq:'', pgroup:'az', pf:{role:[], dept:[], desig:[], has:[]}, ppanel:null, pfdrop:null, pmenu:false, contacts:null, pform:null, tab:'home', cview:'month', cvw:'list', lp:null, cday:0, cm:{y:2026, m:10}, group:'none', view:'list', collapsed:{'st:done':true}, notifs:false, seen:new Set(), modal:null, cal:null, addP:false, addC:false, descEdit:false, descReveal:false, remDraft:null, undo:null};
+const S = {me:null, login:{u:'', err:{}}, read:{}, seenBy:{}, inited:new Set(), scope:'all', sendBack:null, open:{overdue:false, today:false, review:false, back:false}, stack:[], composer:null, draft:null, q:'', sort:'due', f:blankF(), panel:null, anchor:null, pickMode:'dropdown', fdrop:null, showDone:false, stMenu:false, alertsOpen:true, more:false, confirm:null, trash:false, selMode:false, sel:new Set(), tip:null, sec:{fu:true, rem:true, as:true, ms:true, hist:false}, msFor:null, msSt:null, msText:'', subMenu:null, subDraft:null, back:[], settings:false, groq:null, offline:false, chat:null, chatOpen:false, nudge:null, groqDraft:'', groqShow:false, groqErr:'', groqEdit:false, busy:false, people:false, pq:'', pgroup:'az', pf:{role:[], dept:[], desig:[], has:[]}, ppanel:null, pfdrop:null, pmenu:false, contacts:null, pform:null, tab:'home', cview:'month', cvw:'list', lp:null, cday:0, cm:{y:2026, m:10}, group:'none', view:'list', collapsed:{'st:done':true}, notifs:false, seen:new Set(), modal:null, cal:null, addP:false, addC:false, descEdit:false, descReveal:false, remDraft:null, undo:null};
 /* trash: one entry per deleted task (with its follow-ups); cleared 30 days after deletion */
 const TRASH = [
   {del:'hod', n:{id:'x1', by:'hod', parts:PT('cs'), t:'Book the seminar hall for the alumni meet', p:'low', s:'todo', due:-6, cats:['Clubs & Forums'], notes:''}, at:-3},
   {del:'hod', n:{id:'x2', by:'hod', parts:PT('gb'), t:'Timetable draft v1 for even semester', p:'moderate', s:'progress', due:-14, cats:['Academics'], notes:''}, at:-12},
   {del:'hod', n:{id:'x3', parent:'t4', by:'hod', parts:PT('vj'), t:'Ask Dr. Vijayalakshmi for the funding letters', p:'moderate', s:'todo', due:-2, notes:''}, at:-1}
 ].map(e => (mk(e.n), {...e, items:[e.n]}));
-const resetDrawerUI = () => Object.assign(S, {composer:null, stMenu:false, cal:null, addP:false, addC:false, descEdit:false, descReveal:false, titleEdit:false, titleReveal:false, priMenu:false, remDraft:null, modal:null});
+const resetDrawerUI = () => Object.assign(S, {composer:null, stMenu:false, cal:null, addP:false, addC:false, descEdit:false, descReveal:false, titleEdit:false, titleReveal:false, priMenu:false, remDraft:null, modal:null, msFor:null, subMenu:null, sendBack:null});
 const GROUPS = {none:'No grouping', cat:'Category', person:'Assigned to', by:'Assigned by', pri:'Priority', st:'Status'};
 const node = id => N.find(n => n.id === id);
 const kids = id => N.filter(n => n.parent === id);
@@ -1256,7 +1291,10 @@ const desc = id => kids(id).flatMap(k => [k, ...desc(k.id)]);
 const root = n => n.parent ? root(node(n.parent)) : n;
 const chain = n => n.parent ? [...chain(node(n.parent)), n.id] : [n.id];
 /* status: a task with parts is Awaiting review once every part is done; only the owner marks it Completed */
-const myPart = (n, u = S.me) => n.parts.find(p => p.u === u);
+const myParts = (n, u = S.me) => n.parts.filter(p => p.u === u);
+const aggS = ps => ps.some(p => p.s === 'returned') ? 'returned' : ps.every(p => p.s === 'done') ? 'done' : ps.every(p => p.s === 'todo') ? 'todo' : 'progress';
+/* one person's share of a task, summed over their sub-tasks (read-only) */
+const myPart = (n, u = S.me) => { const ps = myParts(n, u); return ps.length ? {u, s:aggS(ps), note:ps.find(p => p.s === 'returned' && p.note)?.note, n:ps.length} : undefined; };
 const st = n => n.s === 'done' ? 'done' : !n.parts.length ? n.s : n.parts.every(p => p.s === 'done') ? 'review' : n.parts.some(p => p.s !== 'todo') ? 'progress' : 'todo';
 const vs = n => { const s = st(n); if (s === 'done' || n.by === S.me) return s; const p = myPart(n); return !p ? s : p.s === 'done' ? 'review' : p.s; };
 const isOpen = n => st(n) !== 'done';
@@ -1310,7 +1348,7 @@ function ctxLine(n){
   if (n.by !== S.me){ const p = myPart(n), open = isOpen(n);
     return `From ${esc(sn(n.by))}${p && open ? p.s === 'returned' ? ' · <span class="bk">sent back to you</span>' : p.s === 'done' ? ' · your part is done' : '' : ''}`; }
   if (!n.parts.length) return '';
-  const L = n.parts.length, d = n.parts.filter(p => p.s === 'done').length, to = L === 1 ? `To ${esc(whoName(n.parts[0].u))}` : `To ${L} people`;
+  const L = n.parts.length, P = n.who.length, d = n.parts.filter(p => p.s === 'done').length, to = P === 1 ? `To ${esc(whoName(n.who[0]))}` : `To ${P} people`;
   if (!isOpen(n)) return to;
   return st(n) === 'review' ? `${to} · <span class="rv">ready for your review</span>` : L > 1 ? `${to} · ${d}/${L} done` : to;
 }
@@ -1461,7 +1499,8 @@ function sortPanel(){
 </div>`;
 }
 function groupPanel(){
-  return `<div class="sortmenu" role="menu" aria-label="Group by"><div class="lbl" style="padding:6px 10px 4px">Group by</div>${Object.entries(GROUPS).map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${S.group === k}" data-group="${k}">${l}${S.group === k ? svg('check','i tick') : ''}</button>`).join('')}</div>`;
+  const sh = [['to', 'Assigned to me'], ...(assignable().length || scopeCount('by') ? [['by', 'Assigned by me']] : [])];
+  return `<div class="sortmenu" role="menu" aria-label="Group by"><div class="lbl" style="padding:6px 10px 4px">Show</div>${sh.map(([k, l]) => `<button type="button" role="menuitemcheckbox" aria-checked="${S.scope === k}" data-scope="${k}">${l}<span class="cnt">${scopeCount(k)}</span>${S.scope === k ? svg('check','i tick') : ''}</button>`).join('')}<hr><div class="lbl" style="padding:6px 10px 4px">Group by</div>${Object.entries(GROUPS).map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${S.group === k}" data-group="${k}">${l}${S.group === k ? svg('check','i tick') : ''}</button>`).join('')}</div>`;
 }
 function treeHTML(id){
   return kids(id).map(k => { const dn = !isOpen(k), mp = myPart(k), can = canEdit(k) || (mp && !dn), on = dn || (!canEdit(k) && mp?.s === 'done');
@@ -1520,25 +1559,53 @@ function comboOptions(n, q){
   return avail.map(id => `<button type="button" role="option" data-padd="${id}">${av(id)}<span>${esc(PEOPLE[id].name)}<small style="display:block;font-size:11.5px;color:var(--ink-3)">${esc(roleOf(PEOPLE[id]))}</small></span></button>`).join('')
     + (!avail.length && !q ? '<div class="none">Everyone you can assign to is already on this task.</div>' : !avail.length ? '<div class="none">No one by that name that you can assign to.</div>' : '');
 }
-/* who created the task, and each assignee's part with its own status */
+const msWhen = m => m.live ? 'Just now' : `${dayLabel(m.d)}, ${fmtTime(m.t)}`;
+/* add a milestone: to one sub-task (its assignee) or to the task (its owner); optionally move the status on */
+function msForm(n, p){
+  const opts = p ? [['progress', PSTATUS.progress], ['done', PSTATUS.done]] : !n.parts.length ? [['progress', STATUS.progress], ['done', STATUS.done]] : [];
+  return `<div class="msform"><input type="text" id="msIn" class="ntdesc" maxlength="160" value="${esc(S.msText || '')}" placeholder="What’s done? e.g. First draft shared" aria-label="Milestone" autocomplete="off">
+    ${opts.length ? `<div class="msst"><span>Status</span>${opts.map(([k, l]) => `<button type="button" class="opt" data-msst="${k}" aria-pressed="${S.msSt === k}">${stIcon(k)}${l}</button>`).join('')}</div>` : ''}
+    <div class="row2"><button type="button" class="linkbtn" data-mscancel>Cancel</button><button type="button" class="btn primary sm" data-mssave>${svg('flag')}Add milestone</button></div></div>`;
+}
+function subRow(n, p){
+  const me = p.u === S.me, own = canEdit(n), open = isOpen(n), sb = S.sendBack === p.id, nm = me ? 'You' : esc(PEOPLE[p.u]?.name || 'Someone'), last = p.ms.at(-1), canSt = me && open && !own;
+  const acts = own && open && !sb ? `${p.s === 'done' ? `<button type="button" class="mini" data-sendback="${p.id}">${stIcon('returned')}Send back</button>` : ''}<button type="button" class="mini rm" data-prm="${p.id}" aria-label="Remove ${p.d ? `the sub-task ${esc(p.d)}` : esc(PEOPLE[p.u]?.name)}">${svg('x')}Remove</button>`
+    : canSt && S.msFor !== p.id ? `<button type="button" class="mini" data-msfor="${p.id}">${svg('flag')}Add milestone</button>` : '';
+  const stv = canSt ? `<span class="pstwrap"><button type="button" class="pst on" data-submenu="${p.id}" aria-haspopup="menu" aria-expanded="${S.subMenu === p.id}" aria-label="Status: ${PSTATUS[p.s]}, change">${stIcon(p.s)}${PSTATUS[p.s]}${svg('chev','i chv')}</button>${S.subMenu === p.id ? `<div class="stmenu submenu" role="menu" aria-label="Sub-task status">${['todo','progress','done'].map(k => `<button type="button" role="menuitemradio" aria-checked="${p.s === k}" data-subst="${p.id}|${k}">${stIcon(k)}${PSTATUS[k]}${p.s === k ? svg('check','i tick') : ''}</button>`).join('')}</div>` : ''}</span>`
+    : `<span class="pst">${stIcon(p.s)}${PSTATUS[p.s]}</span>`;
+  return `<div class="srow"><button type="button" class="sav" data-fperson="${p.u}" aria-label="${esc(PEOPLE[p.u]?.name)}">${av(p.u)}</button>
+    <button type="button" class="sn" data-fperson="${p.u}"><b>${p.d ? esc(p.d) : nm}</b><small>${p.d ? nm : esc(roleOf(PEOPLE[p.u]))}</small></button>${stv}
+    ${last ? `<div class="mslast">${svg('flag')}<span>${esc(last.x)} <i>· ${msWhen(last)}${p.ms.length > 1 ? ` · ${p.ms.length} milestones` : ''}</i></span></div>` : ''}
+    ${p.s === 'returned' && p.note && !me ? `<div class="anote">${svg('chat').replace('class="i"', 'class="i" style="width:13px;height:13px;vertical-align:-2px;margin-right:4px"')}${esc(p.note)}</div>` : ''}
+    ${acts ? `<div class="aacts">${acts}</div>` : ''}
+    ${S.msFor === p.id ? msForm(n, p) : ''}
+    ${sb ? `<div class="sbform"><textarea id="sbNote" class="ntdesc" rows="2" placeholder="What should ${esc(firstName(PEOPLE[p.u].name))} change? (optional)" aria-label="Note for the send-back"></textarea>
+      <div class="row2"><button type="button" class="linkbtn" data-sbcancel>Cancel</button><button type="button" class="btn primary sm" data-sbsend="${p.id}">${stIcon('returned')}Send back</button></div></div>` : ''}</div>`;
+}
+function subForm(){ const sd = S.subDraft || {d:'', u:''};
+  return `<div class="subform"><input type="text" id="subD" class="ntdesc" maxlength="120" value="${esc(sd.d)}" placeholder="Short description, e.g. Book the venue" aria-label="Sub-task description" autocomplete="off">
+    <select id="subU" class="subsel" aria-label="Assign to"><option value="" disabled${sd.u ? '' : ' selected'}>Assign to…</option>${assignable().map(id => `<option value="${id}"${sd.u === id ? ' selected' : ''}>${esc(PEOPLE[id].name)} · ${esc(roleOf(PEOPLE[id]))}</option>`).join('')}</select>
+    <div class="row2"><button type="button" class="linkbtn" data-subcancel>Cancel</button><button type="button" class="btn primary sm" data-addsub>${svg('plus')}Add sub-task</button></div>
+    <p class="fnote">${ruleText()}</p></div>`;
+}
+/* who created the task, and its sub-tasks: a short description, one person and a status each */
 function assignHTML(n){
   const own = canEdit(n), L = n.parts.length, done = n.parts.filter(p => p.s === 'done').length, open = isOpen(n), mp = myPart(n);
-  const ban = own && open && st(n) === 'review' ? `<div class="rvban">${stIcon('review')}<span><b>${L === 1 ? 'The part is done.' : `All ${L} parts are done.`}</b> Check the work, then mark the task completed or send a part back.</span></div>`
-    : !own && open && mp?.s === 'returned' ? `<div class="rvban bk">${stIcon('returned')}<span><b>${esc(sn(n.by))} sent your part back.</b>${mp.note ? ` “${esc(mp.note)}”` : ''}</span></div>` : '';
-  const rows = n.parts.map(p => { const me = p.u === S.me, sb = S.sendBack === p.u;
-    const acts = own && open ? `${p.s === 'done' && !sb ? `<button type="button" class="mini" data-sendback="${p.u}">${stIcon('returned')}Send back</button>` : ''}<button type="button" class="mini rm" data-prm="${p.u}" aria-label="Remove ${esc(PEOPLE[p.u]?.name)}">${svg('x')}Remove</button>` : '';
-    return `<div class="arow">${av(p.u)}<button type="button" class="an" data-fperson="${p.u}"><b>${me ? 'You' : esc(PEOPLE[p.u]?.name)}</b><small>${esc(roleOf(PEOPLE[p.u]))}</small></button>
-      <span class="pst">${stIcon(p.s === 'done' ? 'done' : p.s)}${PSTATUS[p.s]}</span>
-      ${p.s === 'returned' && p.note && !me ? `<div class="anote">${svg('chat').replace('class="i"', 'class="i" style="width:13px;height:13px;vertical-align:-2px;margin-right:4px"')}${esc(p.note)}</div>` : ''}
-      ${acts && !sb ? `<div class="aacts">${acts}</div>` : ''}
-      ${sb ? `<div class="sbform"><textarea id="sbNote" class="ntdesc" rows="2" placeholder="What should ${esc(firstName(PEOPLE[p.u].name))} change? (optional)" aria-label="Note for the send-back"></textarea>
-        <div class="row2"><button type="button" class="linkbtn" data-sbcancel>Cancel</button><button type="button" class="btn primary sm" data-sbsend="${p.u}">${stIcon('returned')}Send back</button></div></div>` : ''}</div>`; }).join('');
-  const add = own && open ? (S.addP ? `<div class="combo"><input type="text" id="pq" placeholder="Type a name" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="pqList" aria-label="Assign to"><div class="combolist" id="pqList" role="listbox">${comboOptions(n, '')}</div></div><p class="fnote" style="margin-top:8px">${ruleText()}</p>`
-      : assignable().length ? `<button type="button" class="addas" data-addp>${svg('useradd')}${L ? 'Assign to someone else' : 'Assign to someone'}</button>` : '') : '';
-  return `<section aria-label="Assigned to">${secHead('as', 'Assigned to', L ? `${done}/${L} done` : 'personal')}${S.sec.as ? `<div class="secbody">
+  const ban = own && open && st(n) === 'review' ? `<div class="rvban">${stIcon('review')}<span><b>${L === 1 ? 'The sub-task is done.' : `All ${L} sub-tasks are done.`}</b> Check the work, then mark the task completed or send a sub-task back.</span></div>`
+    : !own && open && mp?.s === 'returned' ? `<div class="rvban bk">${stIcon('returned')}<span><b>${esc(sn(n.by))} sent ${mp.n > 1 ? 'one of your sub-tasks' : 'your sub-task'} back.</b>${mp.note ? ` “${esc(mp.note)}”` : ''}</span></div>` : '';
+  const add = own && open ? (S.addP ? subForm() : assignable().length ? `<button type="button" class="addas" data-addp>${svg('plus')}Add a sub-task</button>` : '') : '';
+  return `<section aria-label="Sub-tasks">${secHead('as', 'Sub-tasks', L ? `${done}/${L} done` : 'personal')}${S.sec.as ? `<div class="secbody">
     <div class="byline">${av(n.by)}<span>Created by <b>${n.by === S.me ? 'you' : esc(sn(n.by))}</b>${n.c != null ? ` · ${n.c === 0 ? 'today' : n.c === -1 ? 'yesterday' : fmt(n.c)}` : ''}</span></div>
-    ${ban}${L ? `<div class="alist">${rows}</div>` : `<p class="fnote" style="margin:4px 0 0">Personal task. Nobody else is assigned.</p>`}
+    ${ban}${L ? `<div class="alist">${n.parts.map(p => subRow(n, p)).join('')}</div>` : `<p class="fnote" style="margin:4px 0 0">Personal task. Nobody else is assigned.</p>`}
     <div class="aswrap">${add}</div></div>` : ''}</section>`;
+}
+/* every milestone on the task and its sub-tasks, newest first */
+function msHTML(n){
+  const key = m => [m.live ? 1 : 0, m.d, m.t, +m.id.slice(1)];
+  const cmp = (a, b) => { const x = key(a.m), y = key(b.m); for (let i = 0; i < 4; i++){ if (x[i] < y[i]) return 1; if (x[i] > y[i]) return -1; } return 0; };
+  const all = [...n.ms.map(m => ({m})), ...n.parts.flatMap(p => p.ms.map(m => ({m, p})))].sort(cmp), can = canEdit(n) && isOpen(n);
+  return `<section aria-label="Milestones">${secHead('ms', 'Milestones', all.length || 'none')}${S.sec.ms ? `<div class="secbody"><div class="mlist">${all.map(({m, p}) => `<div class="mrow"><span class="hic">${svg('flag')}</span><span>${esc(m.x)}<small>${m.by === S.me ? 'You' : esc(sn(m.by))}${p?.d ? ` · ${esc(p.d)}` : ''} · ${msWhen(m)}</small></span></div>`).join('') || `<p class="emptyline">${n.parts.length ? 'No milestones yet. The people on the sub-tasks add them as they go.' : 'No milestones yet.'}</p>`}</div>
+    ${can ? (S.msFor === 'task' ? msForm(n, null) : `<button type="button" class="addfu" data-msfor="task">${svg('flag')}Add milestone</button>`) : ''}</div>` : ''}</section>`;
 }
 function descHTML(n){
   if (!canEdit(n)) return n.notes ? `<p class="notes-text">${esc(n.notes)}</p>` : '';
@@ -1609,6 +1676,7 @@ function drawerHTML(){
       ${n.sens ? `<div class="sensnote">${svg('lock')}Kept out of the AI assistant</div>` : ''}
       ${descHTML(n)}
       ${assignHTML(n)}
+      ${msHTML(n)}
       <section aria-label="Follow-ups">${secHead('fu', 'Follow-ups', desc(n.id).length || (S.sec.fu ? '' : 'none'))}
         ${S.sec.fu ? `<div class="secbody"><div class="tree">${treeHTML(n.id) || '<p class="emptyline">No follow-ups scheduled for this task yet.</p>'}</div>
         ${S.composer === n.id ? composerHTML(n) : involved(n) ? `<button type="button" class="addfu" data-add-fu="${n.id}">${svg('plus')}Add follow-up</button>` : ''}</div>` : ''}
@@ -1627,7 +1695,7 @@ function actionsHTML(n){
   if (!open) return `<p class="waitnote">${esc(sn(n.by))} marked this task completed.</p>`;
   if (mp.s === 'done') return `<div class="actions one"><button type="button" class="btn quiet" data-done="${n.id}">${svg('redo')}Reopen my part</button></div>`;
   return `<div class="actions${mp.s === 'todo' ? '' : ' one'}">${mp.s === 'todo' ? `<button type="button" class="btn quiet" data-setst="progress">${stIcon('progress')}Start</button>` : ''}
-        <button type="button" class="btn primary" data-done="${n.id}">${svg('check')}${mp.s === 'todo' ? 'Mark done' : 'Mark my part done'}</button></div>`;
+        <button type="button" class="btn primary" data-done="${n.id}">${svg('check')}${mp.s === 'todo' ? 'Mark done' : mp.n > 1 ? 'Mark my sub-tasks done' : 'Mark my part done'}</button></div>`;
 }
 /* activity log for one task */
 function historyHTML(n){
@@ -1660,8 +1728,11 @@ const EV_T = {created:'09', assigned:'09', started:'11', done:'15', review:'16',
   const add = (d, kind, n, by, to, x = {}) => { const h = (n.id.charCodeAt(0) * 7 + n.id.length * 13 + (x.u || '').length * 5 + kind.length) % 50 + 5; LOG.push({id:'e' + lseq++, d, t:`${EV_T[kind]}:${String(h).padStart(2, '0')}`, kind, task:n.id, by, to:to.filter(u => u && u !== by), ...x}); };
   N.forEach(n => { const c = n.c ?? -2, sd = Math.min(0, c + 1), dd = Math.min(0, c + 2);
     add(c, 'created', n, n.by, []);
-    n.parts.forEach(p => add(c, 'assigned', n, n.by, [p.u], {u:p.u}));
-    n.parts.forEach(p => { if (p.s !== 'todo') add(sd, 'started', n, p.u, [n.by]); if (p.s === 'done' || p.s === 'returned') add(dd, 'done', n, p.u, [n.by]); if (p.s === 'returned') add(0, 'returned', n, n.by, [p.u], {u:p.u, note:p.note}); });
+    const x0 = p => p.d ? {sd:p.d} : {};
+    n.parts.forEach(p => add(c, 'assigned', n, n.by, [p.u], {u:p.u, ...x0(p)}));
+    n.parts.forEach(p => { if (p.s !== 'todo') add(sd, 'started', n, p.u, [n.by], x0(p)); if (p.s === 'done' || p.s === 'returned') add(dd, 'done', n, p.u, [n.by], x0(p)); if (p.s === 'returned') add(0, 'returned', n, n.by, [p.u], {u:p.u, note:p.note, ...x0(p)}); });
+    n.ms.forEach(m => add(m.d, 'milestone', n, m.by, n.who, {t:m.t, note:m.x}));
+    n.parts.forEach(p => p.ms.forEach(m => add(m.d, 'milestone', n, m.by, [n.by], {t:m.t, note:m.x, ...x0(p)})));
     if (n.parts.length && n.parts.every(p => p.s === 'done')) add(dd, 'review', n, null, [n.by]);
     if (n.s === 'done' && n.parts.length) add(Math.min(0, c + 3), 'completed', n, n.by, n.parts.map(p => p.u)); });
   LOG.sort((a, b) => a.d - b.d || a.t.localeCompare(b.t));
@@ -1669,16 +1740,17 @@ const EV_T = {created:'09', assigned:'09', started:'11', done:'15', review:'16',
 function log(kind, n, to, x = {}){ const e = {id:'e' + lseq++, d:0, t:NOW, live:true, kind, task:n.id, by:S.me, ...x}; e.to = [...new Set(to)].filter(u => u && u !== S.me); LOG.push(e); return e; }
 const poss = e => e.by === S.me ? 'your' : 'their';
 function evText(e){
-  const by = e.by ? esc(whoName(e.by)) : '', u = e.u ? (e.u === S.me ? 'you' : esc(sn(e.u))) : '';
+  const by = e.by ? esc(whoName(e.by)) : '', u = e.u ? (e.u === S.me ? 'you' : esc(sn(e.u))) : '', sd = e.sd ? `“${esc(e.sd)}”` : '', whose = e.u === S.me ? 'your' : `${esc(sn(e.u))}’s`;
   switch (e.kind){
     case 'created': return `${by} created the task`;
-    case 'assigned': return `${by} assigned ${u}`;
-    case 'removed': return `${by} removed ${u} from the task`;
-    case 'started': return `${by} started ${poss(e)} part`;
-    case 'done': return `${by} finished ${poss(e)} part`;
-    case 'reset': return `${by} set ${poss(e)} part back to not started`;
-    case 'review': { const n = node(e.task); return `All parts are done. Ready for ${n && n.by === S.me ? 'your' : 'the owner’s'} review`; }
-    case 'returned': return `${by} sent ${e.u === S.me ? 'your' : `${esc(sn(e.u))}’s`} part back`;
+    case 'assigned': return `${by} assigned ${u}${sd ? ` ${sd}` : ''}`;
+    case 'removed': return sd ? `${by} removed ${whose} sub-task ${sd}` : `${by} removed ${u} from the task`;
+    case 'started': return `${by} started ${sd || `${poss(e)} part`}`;
+    case 'done': return `${by} finished ${sd || `${poss(e)} part`}`;
+    case 'reset': return `${by} set ${sd || `${poss(e)} part`} back to not started`;
+    case 'milestone': return `${by} added a milestone${sd ? ` to ${sd}` : ''}`;
+    case 'review': { const n = node(e.task); return `All sub-tasks are done. Ready for ${n && n.by === S.me ? 'your' : 'the owner’s'} review`; }
+    case 'returned': return `${by} sent ${whose} ${sd ? `sub-task ${sd}` : 'part'} back`;
     case 'completed': return `${by} marked the task completed`;
     case 'reopened': return `${by} reopened the task`;
     case 'status': return `${by} set it to ${STATUS[e.s].toLowerCase()}`;
@@ -1691,7 +1763,7 @@ function evIcon(e){
   const k = e.kind;
   if (k === 'started') return stIcon('progress'); if (k === 'done' || k === 'completed') return stIcon('done'); if (k === 'review') return stIcon('review'); if (k === 'returned') return stIcon('returned');
   if (k === 'status') return stIcon(e.s);
-  return svg({created:'plus', assigned:'useradd', removed:'x', reopened:'redo', due:'cal', pri:'sort', reset:'redo'}[k] || 'bell');
+  return svg({milestone:'flag', created:'plus', assigned:'useradd', removed:'x', reopened:'redo', due:'cal', pri:'sort', reset:'redo'}[k] || 'bell');
 }
 const evWhen = e => e.live ? 'Just now' : e.d === 0 ? fmtTime(e.t) : e.d === -1 ? 'Yesterday' : fmt(e.d).slice(4);
 const readSet = () => S.read[S.me] ??= new Set();
@@ -1827,7 +1899,7 @@ function calStick(){
 }
 
 /* ---------- new task form: name, category, due date and priority are required ---------- */
-const newDraft = () => ({port:null, t:'', cats:[], due:null, p:null, who:[], notes:'', s:'todo', rem:true, custom:[], remDraft:null, sens:false, err:{}, addP:false, addC:false});
+const newDraft = () => ({port:null, t:'', cats:[], due:null, p:null, who:[], notes:'', s:'todo', rem:true, custom:[], remDraft:null, sens:false, err:{}, addP:false, addC:false, sd:{}});
 function ntComboOptions(q){
   const raw = q; q = q.trim().toLowerCase(); const t = S.nt;
   const avail = assignable().filter(id => !t.who.includes(id) && PEOPLE[id].name.toLowerCase().includes(q));
@@ -1857,7 +1929,8 @@ function ntHTML(){
       <div class="fgroup"><div class="lbl">Assign to</div>${!assignable().length ? `<div class="people"><span class="chip solo">Only you</span></div><p class="fnote">${ruleText()} This will be a personal task.</p>` : `<div class="people">${t.who.map(id => `<span class="chip">${av(id)}${esc(PEOPLE[id].name)}<button type="button" class="rm" data-ntrm="${id}" aria-label="Remove ${esc(PEOPLE[id].name)}">${svg('x')}</button></span>`).join('')}
         ${t.addP ? `<div class="combo ntcombo"><input type="text" id="ntpq" placeholder="Type a name" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="ntpqList" aria-label="Assign to"><div class="combolist" id="ntpqList" role="listbox">${ntComboOptions('')}</div></div>`
           : `<button type="button" class="addp${t.who.length ? '' : ' wide'}" data-ntaddp aria-label="Assign to someone">${svg('plus')}${t.who.length ? '' : '<span>Assign people</span>'}</button>`}</div>
-        <p class="fnote">${t.who.length ? `Each person gets their own part to update. You review and mark the task completed. ` : 'Leave empty for a personal task. '}${ruleText()}</p>`}</div>
+        ${t.who.length ? `<div class="ntsubs">${t.who.map(id => `<label class="ntsub">${av(id)}<input type="text" id="ntsd-${id}" value="${esc(t.sd?.[id] || '')}" maxlength="120" placeholder="${esc(firstName(PEOPLE[id].name))}’s sub-task (optional)" aria-label="Sub-task for ${esc(PEOPLE[id].name)}" autocomplete="off"></label>`).join('')}</div>` : ''}
+        <p class="fnote">${t.who.length ? `Each person gets a sub-task with its own status. Describe it here, or add more sub-tasks from the task later. You review and mark the task completed. ` : 'Leave empty for a personal task. '}${ruleText()}</p>`}</div>
       ${(() => { const ps = [...new Map([S.me, ...t.who].flatMap(u => ports(u).map(x => [x[0], x]))).values()]; return ps.length ? `<div class="fgroup"><div class="lbl">Portfolio</div><div class="opts">${ps.map(([nm]) => `<button type="button" class="opt" data-ntport="${esc(nm)}" aria-pressed="${t.port === nm}">${svg('brief')}${esc(nm)}</button>`).join('')}</div><p class="fnote">Optional. File the task under a portfolio of yours or of the people you assign.</p></div>` : ''; })()}
       <div class="fgroup"><label class="lbl" for="ntD">Description</label><textarea id="ntD" class="ntdesc" rows="3" placeholder="Add a description">${esc(t.notes)}</textarea></div>
       ${t.who.length ? '' : `<div class="fgroup"><div class="lbl">Status</div><div class="opts">${['todo','progress'].map(k => `<button type="button" class="opt" data-ntst="${k}" aria-pressed="${t.s === k}">${stIcon(k)}${STATUS[k]}</button>`).join('')}</div></div>`}
@@ -2329,9 +2402,15 @@ function signIn(u){
 }
 function signOut(){ S.me = null; S.login = {u:'', err:{}}; document.getElementById('layer').innerHTML = ''; const j = document.getElementById('jump'); if (j) j.value = ''; render(); }
 /* the people a task concerns get told about changes */
-function addPart(n, u){ n.parts.push({u, s:'todo'}); log('assigned', n, [u], {u}); }
-function setPart(n, u, s){ const p = myPart(n, u), was = st(n); p.s = s; if (s === 'done') delete p.note;
-  log(s === 'progress' ? 'started' : s === 'done' ? 'done' : 'reset', n, s === 'todo' ? [] : [n.by]);
+function addPart(n, u, d = ''){ const p = {id:'sp' + spseq++, u, s:'todo', d, ms:[]}; n.parts.push(p); log('assigned', n, [u], {u, ...(d && {sd:d})}); return p; }
+const stKind = s => s === 'progress' ? 'started' : s === 'done' ? 'done' : 'reset';
+/* set all of one person's sub-tasks at once (Mark my part done, swipe, bulk) */
+function setPart(n, u, s){ const ps = myParts(n, u), was = st(n); ps.forEach(p => { p.s = s; if (s === 'done') delete p.note; });
+  log(stKind(s), n, s === 'todo' ? [] : [n.by], ps.length === 1 && ps[0].d ? {sd:ps[0].d} : {});
+  if (st(n) === 'review' && was !== 'review') log('review', n, [n.by], {by:null}); }
+/* set one sub-task */
+function setSub(n, p, s){ const was = st(n); p.s = s; if (s === 'done') delete p.note;
+  log(stKind(s), n, s === 'todo' ? [] : [n.by], p.d ? {sd:p.d} : {});
   if (st(n) === 'review' && was !== 'review') log('review', n, [n.by], {by:null}); }
 function render(){
   const ph = document.getElementById('phone'), sc0 = document.getElementById('screen');
@@ -2415,7 +2494,9 @@ function toast(m, ico, undo){ const ph = document.getElementById('phone'); let t
   S.undo = undo || null; t.innerHTML = (ico === 'trash' ? svg('trash') : ico ? stIcon(ico) : '') + `<span>${esc(m)}</span>` + (undo ? '<button type="button" data-undo>Undo</button>' : ''); t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; S.undo = null; }, undo ? 4500 : 1800); }
 const sync = () => { const i = document.getElementById('fuTitle'); if (i && S.draft) S.draft.t = i.value;
   if (S.pform){ [['pfName','name'],['pfDesig','desig'],['pfDept','dept'],['pfPhone','phone'],['pfEmail','email']].forEach(([id, k]) => { const el = document.getElementById(id); if (el) S.pform[k] = el.value; }); }
-  if (S.nt){ const g = id => document.getElementById(id); if (g('ntT')) S.nt.t = g('ntT').value; if (g('ntD')) S.nt.notes = g('ntD').value; if (g('ntRem')) S.nt.rem = g('ntRem').checked; if (g('ntSens')) S.nt.sens = g('ntSens').checked; if (g('ntRemTime') && S.nt.remDraft) S.nt.remDraft.t = g('ntRemTime').value; } const rt = document.getElementById('remTime'); if (rt && S.remDraft) S.remDraft.t = rt.value; };
+  if (S.nt){ const g = id => document.getElementById(id); if (g('ntT')) S.nt.t = g('ntT').value; if (g('ntD')) S.nt.notes = g('ntD').value; if (g('ntRem')) S.nt.rem = g('ntRem').checked; if (g('ntSens')) S.nt.sens = g('ntSens').checked; if (g('ntRemTime') && S.nt.remDraft) S.nt.remDraft.t = g('ntRemTime').value; S.nt.who.forEach(u => { const el = g('ntsd-' + u); if (el) (S.nt.sd ??= {})[u] = el.value; }); }
+  const sdI = document.getElementById('subD'); if (sdI && S.subDraft){ S.subDraft.d = sdI.value; S.subDraft.u = document.getElementById('subU').value; }
+  const mi = document.getElementById('msIn'); if (mi) S.msText = mi.value; const rt = document.getElementById('remTime'); if (rt && S.remDraft) S.remDraft.t = rt.value; };
 
 document.getElementById('screen').addEventListener('scroll', () => { stick(); calStick(); }, {passive:true});
 document.getElementById('phone').addEventListener('input', e => {
@@ -2464,8 +2545,8 @@ function completeFor(id, quiet){
   const p = myPart(n);
   if (!p){ toast(`Only ${sn(n.by)} and the people on it can update this`); return false; }
   if (!isOpen(n)){ toast(`${sn(n.by)} has already completed this task`); return false; }
-  const prev = p.s, note = p.note; setPart(n, S.me, prev === 'done' ? 'progress' : 'done'); render();
-  if (!quiet) toast(prev === 'done' ? 'Your part is open again' : `Your part is done. ${firstName(PEOPLE[n.by].name)} is notified`, prev === 'done' ? null : 'done', () => { p.s = prev; if (note) p.note = note; LOG.splice(mark); render(); renderLayer(true); });
+  const prev = p.s, snap = n.parts.map(q => ({...q})); setPart(n, S.me, prev === 'done' ? 'progress' : 'done'); render();
+  if (!quiet) toast(prev === 'done' ? 'Your part is open again' : `Your part is done. ${firstName(PEOPLE[n.by].name)} is notified`, prev === 'done' ? null : 'done', () => { n.parts = snap; LOG.splice(mark); render(); renderLayer(true); });
   return true;
 }
 function deleteTask(id){
@@ -2517,14 +2598,15 @@ const swEnd = e => {
 };
 ph0.addEventListener('pointerup', swEnd); ph0.addEventListener('pointercancel', swEnd);
 document.getElementById('phone').addEventListener('click', e => {
-  const a = e.target.closest('[data-toggle],[data-fcat],[data-fperson],[data-home],[data-open],[data-push],[data-pop],[data-close],[data-scrim],[data-jump],[data-done],[data-add-fu],[data-cancel-fu],[data-save-fu],[data-dwho],[data-ddue],[data-dpri],[data-toast],[data-panel],[data-pscrim],[data-pclose],[data-ftog],[data-fclear],[data-frm],[data-reset],[data-sort],[data-qclear],[data-toggle-done],[data-stmenu],[data-setst],[data-primenu],[data-setpri],[data-pgroup],[data-pgsel],[data-pfilter],[data-pftog],[data-pfdrop],[data-pfclear],[data-pfrm],[data-pscrimp],[data-group],[data-view],[data-gtog],[data-mscrim],[data-mclose],[data-mopen],[data-mhome],[data-cal],[data-calnav],[data-calpick],[data-addp],[data-padd],[data-pnew],[data-desc-reveal],[data-title-reveal],[data-title-edit],[data-title-cancel],[data-title-save],[data-desc-edit],[data-desc-cancel],[data-desc-save],[data-addrem],[data-rmrem],[data-remcancel],[data-remsave],[data-restore],[data-undo],[data-delete],[data-notifs],[data-alerts],[data-more],[data-moreclose],[data-gotrash],[data-logout],[data-trrestore],[data-trkill],[data-trempty],[data-trclose],[data-trscrim],[data-selexit],[data-sec],[data-chat],[data-chclose],[data-chscrim],[data-chsettings],[data-chsugg],[data-chsend],[data-chact],[data-chclear],[data-nudge],[data-nuclose],[data-nuscrim],[data-nuch],[data-nusend],[data-gosettings],[data-stclose],[data-stscrim],[data-groqshow],[data-groqsave],[data-groqedit],[data-groqcancel],[data-groqdel],[data-gopeople],[data-pplscrim],[data-pplclose],[data-pmenu],[data-pcontacts],[data-pform],[data-pedit],[data-cscrim],[data-cclose],[data-pick],[data-cimport],[data-pfscrim],[data-pfclose],[data-pfsave],[data-pfnopic],[data-selall],[data-selact],[data-tip],[data-cfclose],[data-cfok],[data-newtask],[data-cvw],[data-lpclose],[data-lpday],[data-fdrop],[data-ntcatdd],[data-addc],[data-cadd],[data-cnew],[data-crm],[data-ntaddc],[data-ntcadd],[data-ntcnew],[data-ntcrm],[data-ntscrim],[data-ntclose],[data-ntcat],[data-ntcatnew],[data-ntcatadd],[data-ntdue],[data-ntpri],[data-ntst],[data-ntaddp],[data-ntadd],[data-ntnew],[data-ntrm],[data-nttog],[data-ntaddrem],[data-ntremcancel],[data-ntremsave],[data-ntrmrem],[data-ntsave],[data-tabcal],[data-cview],[data-cday],[data-cmnav],[data-cdnav],[data-ctoday],[data-nscrim],[data-nclose],[data-nread],[data-nopen],[data-scope],[data-sendback],[data-sbcancel],[data-sbsend],[data-prm],[data-ntport],[data-lshow],[data-gome]');
+  const a = e.target.closest('[data-toggle],[data-fcat],[data-fperson],[data-home],[data-open],[data-push],[data-pop],[data-close],[data-scrim],[data-jump],[data-done],[data-add-fu],[data-cancel-fu],[data-save-fu],[data-dwho],[data-ddue],[data-dpri],[data-toast],[data-panel],[data-pscrim],[data-pclose],[data-ftog],[data-fclear],[data-frm],[data-reset],[data-sort],[data-qclear],[data-toggle-done],[data-stmenu],[data-setst],[data-primenu],[data-setpri],[data-pgroup],[data-pgsel],[data-pfilter],[data-pftog],[data-pfdrop],[data-pfclear],[data-pfrm],[data-pscrimp],[data-group],[data-view],[data-gtog],[data-mscrim],[data-mclose],[data-mopen],[data-mhome],[data-cal],[data-calnav],[data-calpick],[data-addp],[data-padd],[data-pnew],[data-desc-reveal],[data-title-reveal],[data-title-edit],[data-title-cancel],[data-title-save],[data-desc-edit],[data-desc-cancel],[data-desc-save],[data-addrem],[data-rmrem],[data-remcancel],[data-remsave],[data-restore],[data-undo],[data-delete],[data-notifs],[data-alerts],[data-more],[data-moreclose],[data-gotrash],[data-logout],[data-trrestore],[data-trkill],[data-trempty],[data-trclose],[data-trscrim],[data-selexit],[data-sec],[data-chat],[data-chclose],[data-chscrim],[data-chsettings],[data-chsugg],[data-chsend],[data-chact],[data-chclear],[data-nudge],[data-nuclose],[data-nuscrim],[data-nuch],[data-nusend],[data-gosettings],[data-stclose],[data-stscrim],[data-groqshow],[data-groqsave],[data-groqedit],[data-groqcancel],[data-groqdel],[data-gopeople],[data-pplscrim],[data-pplclose],[data-pmenu],[data-pcontacts],[data-pform],[data-pedit],[data-cscrim],[data-cclose],[data-pick],[data-cimport],[data-pfscrim],[data-pfclose],[data-pfsave],[data-pfnopic],[data-selall],[data-selact],[data-tip],[data-cfclose],[data-cfok],[data-newtask],[data-cvw],[data-lpclose],[data-lpday],[data-fdrop],[data-ntcatdd],[data-addc],[data-cadd],[data-cnew],[data-crm],[data-ntaddc],[data-ntcadd],[data-ntcnew],[data-ntcrm],[data-ntscrim],[data-ntclose],[data-ntcat],[data-ntcatnew],[data-ntcatadd],[data-ntdue],[data-ntpri],[data-ntst],[data-ntaddp],[data-ntadd],[data-ntnew],[data-ntrm],[data-nttog],[data-ntaddrem],[data-ntremcancel],[data-ntremsave],[data-ntrmrem],[data-ntsave],[data-tabcal],[data-cview],[data-cday],[data-cmnav],[data-cdnav],[data-ctoday],[data-nscrim],[data-nclose],[data-nread],[data-nopen],[data-scope],[data-sendback],[data-sbcancel],[data-sbsend],[data-prm],[data-ntport],[data-lshow],[data-gome],[data-msfor],[data-msst],[data-mscancel],[data-mssave],[data-submenu],[data-subst],[data-subcancel],[data-addsub]');
   if (Date.now() < noClickUntil){ e.preventDefault(); return; }
   let shut = false;
   if (S.tip && !e.target.closest('.tipbtn,.tipbox')){ S.tip = null; refreshSel(); if (!a) return; }
   if (S.stMenu && !e.target.closest('.stmenu,[data-stmenu]')){ S.stMenu = false; shut = true; }
   if (S.priMenu && !e.target.closest('.primenu,[data-primenu]')){ S.priMenu = false; shut = true; }
   if (S.cal && !e.target.closest('.calpop,[data-cal]')){ S.cal = null; shut = true; }
-  if (S.addP && !e.target.closest('.combo,[data-addp]')){ S.addP = false; shut = true; }
+  if (S.addP && !e.target.closest('.combo,.subform,[data-addp]')){ S.addP = false; shut = true; }
+  if (S.subMenu && !e.target.closest('.submenu,[data-submenu]')){ S.subMenu = null; shut = true; }
   if (S.addC && !e.target.closest('.combo,[data-addc]')){ S.addC = false; shut = true; }
   if (S.nt?.addC && !e.target.closest('.combo,[data-ntaddc]')){ S.nt.addC = false; shut = true; }
   if (S.nt?.addP && !e.target.closest('.combo,[data-ntaddp]')){ S.nt.addP = false; shut = true; }
@@ -2537,16 +2619,38 @@ document.getElementById('phone').addEventListener('click', e => {
   if (shut && !a){ renderLayer(true); return; }
   if (!a) return; const d = a.dataset; sync();
   if ('lshow' in d){ S.login.u = document.getElementById('lUser').value; S.login.pw = document.getElementById('lPw').value; S.login.show = !S.login.show; render(); const i = document.getElementById('lPw'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); return; }
-  if (d.scope){ S.scope = d.scope; renderList(); return; }
+  if (d.scope){ const inMenu = !!a.closest('.sortmenu'); S.scope = inMenu && S.scope === d.scope ? 'all' : d.scope; if (inMenu){ S.panel = null; renderLayer(); } renderList(); return; }
+  if (d.msfor){ const n = node(S.stack.at(-1)), p = n.parts.find(q => q.id === d.msfor), cur = p ? p.s : n.s; S.msFor = d.msfor; S.msText = ''; S.msSt = cur === 'done' ? 'done' : 'progress'; S.subMenu = null; renderLayer(true); setTimeout(() => document.getElementById('msIn')?.focus(), 30); return; }
+  if (d.msst){ S.msSt = d.msst; renderLayer(true); return; }
+  if ('mscancel' in d){ S.msFor = null; renderLayer(true); return; }
+  if ('mssave' in d){ const n = node(S.stack.at(-1)), x = (S.msText || '').trim();
+    if (!x){ toast('Write a line about what’s done'); document.getElementById('msIn')?.focus(); return; }
+    const p = S.msFor === 'task' ? null : n.parts.find(q => q.id === S.msFor), arr = p ? p.ms : n.ms, snap = n.parts.map(q => ({...q})), s0 = n.s, mark = LOG.length, was = p ? p.s : n.s;
+    const m = {id:'m' + mseq++, d:0, t:NOW, x, by:S.me, live:true}; arr.push(m);
+    if (p){ log('milestone', n, [n.by], {note:x, ...(p.d && {sd:p.d})}); if (S.msSt && S.msSt !== p.s) setSub(n, p, S.msSt); }
+    else { log('milestone', n, n.who, {note:x}); if (!n.parts.length && S.msSt && S.msSt !== n.s){ n.s = S.msSt; log('status', n, [], {s:S.msSt}); } }
+    const now = p ? p.s : n.s; S.msFor = null; S.msText = '';
+    toast(now !== was ? `Milestone added. ${p ? 'Sub-task' : 'Task'} ${p ? PSTATUS[now].toLowerCase() : STATUS[now].toLowerCase()}` : 'Milestone added', now !== was ? now : null, () => { arr.splice(arr.indexOf(m), 1); n.parts = snap; n.s = s0; LOG.splice(mark); render(); renderLayer(true); });
+    render(); renderLayer(true); return; }
+  if (d.submenu){ S.subMenu = S.subMenu === d.submenu ? null : d.submenu; renderLayer(true); return; }
+  if (d.subst){ const [id, k] = d.subst.split('|'), n = node(S.stack.at(-1)), p = n.parts.find(q => q.id === id), snap = n.parts.map(q => ({...q})), mark = LOG.length; S.subMenu = null;
+    if (p.s !== k) setSub(n, p, k);
+    toast(k === 'done' ? `Sub-task done. ${firstName(PEOPLE[n.by].name)} is notified` : `Sub-task: ${PSTATUS[k].toLowerCase()}`, k, () => { n.parts = snap; LOG.splice(mark); render(); renderLayer(true); }); render(); renderLayer(true); return; }
+  if ('subcancel' in d){ S.addP = false; renderLayer(true); return; }
+  if ('addsub' in d){ const n = node(S.stack.at(-1)), sd = S.subDraft || {d:'', u:''};
+    if (!sd.d.trim()){ toast('Describe the sub-task in a few words'); document.getElementById('subD')?.focus(); return; }
+    if (!sd.u){ toast('Pick who does it'); document.getElementById('subU')?.focus(); return; }
+    const mark = LOG.length, p = addPart(n, sd.u, sd.d.trim()); S.addP = false; S.subDraft = null;
+    toast(`Sub-task assigned to ${sn(sd.u)}`, null, () => { n.parts = n.parts.filter(q => q !== p); LOG.splice(mark); render(); renderLayer(true); }); render(); renderLayer(true); return; }
   if ('gome' in d){ S.more = false; S.people = true; S.pq = ''; S.modal = {person:S.me}; render(); return; }
   if (d.ntport){ S.nt.port = S.nt.port === d.ntport ? null : d.ntport; renderLayer(true); return; }
   if (d.sendback){ S.sendBack = d.sendback; renderLayer(true); setTimeout(() => document.getElementById('sbNote')?.focus(), 30); return; }
   if ('sbcancel' in d){ S.sendBack = null; renderLayer(true); return; }
-  if (d.sbsend){ const n = node(S.stack.at(-1)), p = myPart(n, d.sbsend), note = document.getElementById('sbNote').value.trim(), prev = {...p}, mark = LOG.length;
-    p.s = 'returned'; if (note) p.note = note; else delete p.note; log('returned', n, [p.u], {u:p.u, ...(note && {note})}); S.sendBack = null;
+  if (d.sbsend){ const n = node(S.stack.at(-1)), p = n.parts.find(q => q.id === d.sbsend), note = document.getElementById('sbNote').value.trim(), prev = {...p}, mark = LOG.length;
+    p.s = 'returned'; if (note) p.note = note; else delete p.note; log('returned', n, [p.u], {u:p.u, ...(note && {note}), ...(p.d && {sd:p.d})}); S.sendBack = null;
     toast(`Sent back to ${sn(p.u)}`, 'returned', () => { Object.keys(p).forEach(k => delete p[k]); Object.assign(p, prev); LOG.splice(mark); render(); renderLayer(true); }); render(); renderLayer(true); return; }
-  if (d.prm){ const n = node(S.stack.at(-1)), i = n.parts.findIndex(p => p.u === d.prm), p = n.parts[i], mark = LOG.length; n.parts.splice(i, 1); log('removed', n, [p.u], {u:p.u});
-    toast(`Removed ${sn(p.u)} from the task`, null, () => { n.parts.splice(i, 0, p); LOG.splice(mark); render(); renderLayer(true); }); render(); renderLayer(true); return; }
+  if (d.prm){ const n = node(S.stack.at(-1)), i = n.parts.findIndex(p => p.id === d.prm), p = n.parts[i], mark = LOG.length; n.parts.splice(i, 1); log('removed', n, [p.u], {u:p.u, ...(p.d && {sd:p.d})});
+    toast(p.d ? `Removed “${p.d}”` : `Removed ${sn(p.u)} from the task`, null, () => { n.parts.splice(i, 0, p); LOG.splice(mark); render(); renderLayer(true); }); render(); renderLayer(true); return; }
   if (d.toggle){ S.open[d.toggle] = !S.open[d.toggle]; render(); return; }
   if ('toggleDone' in d){ S.showDone = !S.showDone; renderList(); return; }
   if (d.fcat){ S.modal = {cat:d.fcat}; S.stMenu = false; renderLayer(true); return; }
@@ -2681,8 +2785,8 @@ document.getElementById('phone').addEventListener('click', e => {
     t.err = err;
     if (Object.keys(err).length){ renderLayer(true); const b = document.querySelector('.ntbody'), first = document.querySelector('.ntitle.bad, .fgroup.bad');
       if (b && first) b.scrollTo({top: Math.max(0, first.offsetTop - b.offsetTop - 12), behavior:'smooth'}); if (err.t) document.getElementById('ntT')?.focus(); return; }
-    const n = mk({id:'nt' + seq++, live:true, by:S.me, c:0, t:t.t.trim(), p:t.p, s:t.who.length ? 'todo' : t.s, parts:t.who.filter(u => canAssign(S.me, u)).map(u => ({u, s:'todo'})), due:t.due, cats:t.cats, notes:t.notes.trim(), sens:t.sens, ...(t.port && {port:t.port})}); const mark = LOG.length;
-    log('created', n, []); n.parts.forEach(p => log('assigned', n, [p.u], {u:p.u}));
+    const n = mk({id:'nt' + seq++, live:true, by:S.me, c:0, t:t.t.trim(), p:t.p, s:t.who.length ? 'todo' : t.s, parts:t.who.filter(u => canAssign(S.me, u)).map(u => ({u, s:'todo', d:(t.sd?.[u] || '').trim()})), due:t.due, cats:t.cats, notes:t.notes.trim(), sens:t.sens, ...(t.port && {port:t.port})}); const mark = LOG.length;
+    log('created', n, []); n.parts.forEach(p => log('assigned', n, [p.u], {u:p.u, ...(p.d && {sd:p.d})}));
     n.rem = [...(t.rem ? DEF_REM.map(([o, tm]) => ({id:'r' + rseq++, d:n.due + o, t:tm, def:true})) : []), ...t.custom.map(c => ({id:'r' + rseq++, d:c.d, t:c.t, def:false}))]; N.push(n); const fc = S.nt.fromChat; if (fc != null && S.chat?.msgs[fc]?.act) S.chat.msgs[fc].act.created = n.id; S.nt = null; S.cal = null; render();
     toast(n.parts.length ? `Created and assigned to ${n.parts.length === 1 ? sn(n.parts[0].u) : `${n.parts.length} people`}` : `Created “${n.t}”`, 'done', () => { N = N.filter(x => x !== n); LOG.splice(mark); render(); if (S.chatOpen && !S.nt && !S.stack.length){ renderLayer(true); still(); } }); return; }
   if ('notifs' in d){ S.notifs = true; S.panel = null; renderLayer(); return; }
@@ -2704,7 +2808,7 @@ document.getElementById('phone').addEventListener('click', e => {
   if (d.cadd){ const n = node(S.stack.at(-1)); n.cats = [...(n.cats || []), d.cadd]; S.addC = false; toast(`Added to ${d.cadd}`); render(); renderLayer(true); return; }
   if ('cnew' in d){ const n = node(S.stack.at(-1)), v = document.getElementById('catq').value.trim(); if (v){ const ex = CATS.find(c => c.toLowerCase() === v.toLowerCase()); if (!ex) CATS.push(v); const c = ex || v; n.cats = n.cats || []; if (!n.cats.includes(c)) n.cats.push(c); toast(ex ? `Added to ${c}` : `Created the “${c}” category`); } S.addC = false; render(); renderLayer(true); return; }
   if (d.crm){ const n = node(S.stack.at(-1)), before = [...n.cats]; n.cats = n.cats.filter(c => c !== d.crm); toast(`Removed from ${d.crm}`, null, () => { n.cats = before; render(); renderLayer(true); }); render(); renderLayer(true); return; }
-  if ('addp' in d){ S.addP = true; renderLayer(true); setTimeout(() => document.getElementById('pq')?.focus(), 20); return; }
+  if ('addp' in d){ S.addP = true; S.subDraft = {d:'', u:''}; renderLayer(true); setTimeout(() => document.getElementById('subD')?.focus(), 20); return; }
   if (d.padd){ const n = node(S.stack.at(-1)), mark = LOG.length; addPart(n, d.padd); S.addP = false; toast(`Assigned to ${sn(d.padd)}`, null, () => { n.parts = n.parts.filter(p => p.u !== d.padd); LOG.splice(mark); render(); renderLayer(true); }); render(); renderLayer(true); return; }
   if ('pnew' in d){ const n = node(S.stack.at(-1)), name = document.getElementById('pq').value.trim().replace(/\b\w/g, c => c.toUpperCase()), id = 'p' + (Object.keys(PEOPLE).length + 1) + 'x';
     PEOPLE[id] = {name, role:'fac', dept:PEOPLE[S.me].dept}; if (canAssign(S.me, id)) addPart(n, id); S.addP = false; toast(`Added ${name} to People`); render(); renderLayer(true); return; }
@@ -2765,8 +2869,8 @@ document.getElementById('phone').addEventListener('click', e => {
   if (d.setpri){ const n = node(S.stack.at(-1)), was = n.p, mark = LOG.length; S.priMenu = false; if (was !== d.setpri){ n.p = d.setpri; if (n.parts.length) log('pri', n, n.who, {p:d.setpri}); toast(`Priority set to ${PRI[d.setpri]}`, null, () => { n.p = was; LOG.splice(mark); render(); renderLayer(true); }); } render(); renderLayer(true); return; }
   if (d.setst){ const n = node(S.stack.at(-1)), mark = LOG.length, k = d.setst; S.stMenu = false;
     if (canEdit(n) && !n.parts.length){ const was = n.s; if (was !== k){ n.s = k; log('status', n, [], {s:k}); } toast(`Marked ${STATUS[k].toLowerCase()}`, k, () => { n.s = was; LOG.splice(mark); render(); renderLayer(true); }); }
-    else { const p = myPart(n); if (!p) return; const was = p.s, note = p.note; if (was !== k) setPart(n, S.me, k);
-      toast(k === 'done' ? `Your part is done. ${firstName(PEOPLE[n.by].name)} is notified` : `Your part: ${PSTATUS[k].toLowerCase()}`, k, () => { p.s = was; if (note) p.note = note; LOG.splice(mark); render(); renderLayer(true); }); }
+    else { const p = myPart(n); if (!p) return; const snap = n.parts.map(q => ({...q})); if (myParts(n).some(q => q.s !== k)) setPart(n, S.me, k);
+      toast(k === 'done' ? `Your part is done. ${firstName(PEOPLE[n.by].name)} is notified` : `Your part: ${PSTATUS[k].toLowerCase()}`, k, () => { n.parts = snap; LOG.splice(mark); render(); renderLayer(true); }); }
     render(); renderLayer(true); return; }
   if (d.done){ completeFor(d.done); renderLayer(true); return; }
   if (d.addFu){ const n = node(d.addFu); S.composer = n.id; S.draft = {t:'', who:canEdit(n) ? n.who.filter(u => u !== S.me && canAssign(S.me, u)) : [], due:1, p:'moderate'}; renderLayer(true);
@@ -2790,6 +2894,9 @@ document.getElementById('phone').addEventListener('keydown', e => {
   if (e.key === 'Escape' && e.target.id === 'titleTa'){ e.stopPropagation(); S.titleEdit = false; renderLayer(true); return; }
   if (e.key === 'Enter' && e.target.id === 'catq'){ document.querySelector('#catqList button')?.click(); }
   if (e.key === 'Enter' && e.target.id === 'ntcatq'){ document.querySelector('#ntcatqList button')?.click(); }
+  if (e.key === 'Enter' && e.target.id === 'subD'){ document.querySelector('[data-addsub]')?.click(); }
+  if (e.key === 'Enter' && e.target.id === 'msIn'){ document.querySelector('[data-mssave]')?.click(); }
+  if (e.key === 'Escape' && e.target.id === 'msIn'){ e.stopPropagation(); S.msFor = null; renderLayer(true); return; }
   if (e.key === 'Enter' && e.target.id === 'pq'){ document.querySelector('#pqList button')?.click(); }
   if (e.key === 'Escape' && S.confirm){ S.confirm = null; renderLayer(true); return; }
   if (e.key === 'Enter' && !e.shiftKey && e.target.id === 'chIn'){ e.preventDefault(); chatSend(e.target.value); return; }
@@ -2810,23 +2917,12 @@ document.getElementById('phone').addEventListener('keydown', e => {
 document.getElementById('theme').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return;
   if (b.dataset.t === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', b.dataset.t);
   document.querySelectorAll('#theme button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-document.getElementById('primode').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return;
-  document.documentElement.dataset.pri = b.dataset.m;
-  document.querySelectorAll('#primode button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-document.getElementById('indmode').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return;
-  document.documentElement.dataset.ind = b.dataset.i;
-  document.querySelectorAll('#indmode button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
 document.getElementById('pplmode').addEventListener('click', e => { const b = e.target.closest('[data-pp]'); if (b) setPeopleDemo(b.dataset.pp === 'big'); });
 document.documentElement.dataset.acts = 'sticky';
+document.documentElement.dataset.ind = 'flag';
 document.documentElement.dataset.cta = 'flat';
 document.getElementById('netmode').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) setOffline(b.dataset.n === 'off'); });
 document.getElementById('keymode').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) setKeyDemo(b.dataset.k === 'set'); });
-document.getElementById('ctamode').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return;
-  document.documentElement.dataset.cta = b.dataset.c;
-  document.querySelectorAll('#ctamode button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-document.getElementById('actmode').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return;
-  document.documentElement.dataset.acts = b.dataset.a;
-  document.querySelectorAll('#actmode button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
 (() => { const j = document.getElementById('jump');
   j.innerHTML = '<option value="">Signed out (sign-in page)</option>' + loginGroups().map(([g, ids]) => `<optgroup label="${g}">${ids.map(id => `<option value="${id}">${esc(PEOPLE[id].name)} · ${esc(roleOf(PEOPLE[id]))}</option>`).join('')}</optgroup>`).join('');
   j.addEventListener('change', () => j.value ? signIn(j.value) : signOut()); })();
